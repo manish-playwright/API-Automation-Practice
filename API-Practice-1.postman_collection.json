@@ -1,0 +1,967 @@
+{
+  "info": {
+    "_postman_id": "c03701eb-e901-458a-aae8-c9a796753d1a",
+    "name": "API-Practice-1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "21506488"
+  },
+  "item": [
+    {
+      "name": "AutomationExercise Valid Flow",
+      "item": [
+        {
+          "name": "01 GET All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 and products array\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.products).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/productsList",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 GET All Brands",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 and brands array\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.brands).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/brandsList",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 POST Search Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 and products array\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.products).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "tshirt"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/searchProduct",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 POST Create Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 201 User created!\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(201);",
+                  "  pm.expect(j.message).to.eql(\"User created!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Manish Test"
+                },
+                {
+                  "key": "email",
+                  "value": "manish.qa.test001@example.com"
+                },
+                {
+                  "key": "password",
+                  "value": "Test@1234"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "5"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1990"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Manish"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Test"
+                },
+                {
+                  "key": "company",
+                  "value": "OM"
+                },
+                {
+                  "key": "address1",
+                  "value": "123 Main Street"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 4"
+                },
+                {
+                  "key": "country",
+                  "value": "India"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "110001"
+                },
+                {
+                  "key": "state",
+                  "value": "Delhi"
+                },
+                {
+                  "key": "city",
+                  "value": "New Delhi"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "9876543210"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/createAccount",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 POST Verify Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 User exists!\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.message).to.eql(\"User exists!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "manish.qa.test001@example.com"
+                },
+                {
+                  "key": "password",
+                  "value": "Test@1234"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/verifyLogin",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 GET User Detail By Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 and user present\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.user.email).to.eql(\"manish.qa.test001@example.com\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/getUserDetailByEmail?email=manish.qa.test001@example.com",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "manish.qa.test001@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 PUT Update Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 User updated!\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.message).to.eql(\"User updated!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Manish Updated"
+                },
+                {
+                  "key": "email",
+                  "value": "manish.qa.test001@example.com"
+                },
+                {
+                  "key": "password",
+                  "value": "Test@1234"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "5"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1990"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Manish"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Updated"
+                },
+                {
+                  "key": "company",
+                  "value": "OM"
+                },
+                {
+                  "key": "address1",
+                  "value": "456 New Street"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 9"
+                },
+                {
+                  "key": "country",
+                  "value": "India"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "110002"
+                },
+                {
+                  "key": "state",
+                  "value": "Delhi"
+                },
+                {
+                  "key": "city",
+                  "value": "New Delhi"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "9876543210"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/updateAccount",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "updateAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 DELETE Delete Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 200 Account deleted!\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(200);",
+                  "  pm.expect(j.message).to.eql(\"Account deleted!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "manish.qa.test001@example.com"
+                },
+                {
+                  "key": "password",
+                  "value": "Test@1234"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/deleteAccount",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "deleteAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 POST All Products (405)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 405 method not supported\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(405);",
+                  "  pm.expect(j.message).to.eql(\"This request method is not supported.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/productsList",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 PUT All Brands (405)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 405 method not supported\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(405);",
+                  "  pm.expect(j.message).to.eql(\"This request method is not supported.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/brandsList",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 POST Search Product without param (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 400 missing search_product\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(400);",
+                  "  pm.expect(j.message).to.include(\"search_product parameter is missing\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/searchProduct",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 POST Verify Login without email (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 400 missing email\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(400);",
+                  "  pm.expect(j.message).to.include(\"email or password parameter is missing\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "Test@1234"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/verifyLogin",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 DELETE Verify Login (405)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 405 method not supported\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(405);",
+                  "  pm.expect(j.message).to.eql(\"This request method is not supported.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/verifyLogin",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 POST Verify Login invalid (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode 404 User not found!\", () => {",
+                  "  pm.expect(j.responseCode).to.eql(404);",
+                  "  pm.expect(j.message).to.eql(\"User not found!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "no.such.user@example.com"
+                },
+                {
+                  "key": "password",
+                  "value": "wrongpass"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/verifyLogin",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "getallproductlist",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getAllbrandlist",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getUserAccountdetailbyemail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post-buzz",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "Post-buzz",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "orangehrm=5j7fiaq6k4unu5e7hjn6b3f9qs"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"type\":\"text\",\"text\":\"Goodmorning\"}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/buzz/posts",
+              "protocol": "https",
+              "host": [
+                "opensource-demo",
+                "orangehrmlive",
+                "com"
+              ],
+              "path": [
+                "web",
+                "index.php",
+                "api",
+                "v2",
+                "buzz",
+                "posts"
+              ]
+            }
+          },
+          "status": "Unprocessable Content",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx/1.18.0 (Ubuntu)"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 26 Dec 2026 07:13:34 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"status\": \"422\",\n    \"message\": \"Invalid Parameter\",\n    \"data\": {\n      \"invalidParamKeys\": [\n        \"type\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "API5-Post to Search all Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body contains expected fields\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"responseCode\", 200);",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "    pm.expect(jsonData.products).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "search_product",
+              "value": "top"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/searchProduct",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API6-Search without search_product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API7-Login with Valid Cred",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body contains responseCode and message\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"responseCode\");",
+              "    pm.expect(jsonData).to.have.property(\"message\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "johndoe@gmail.com"
+            },
+            {
+              "key": "password",
+              "value": "1234"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API8-Login verify without email param",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
